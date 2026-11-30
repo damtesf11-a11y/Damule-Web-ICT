@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Damule Web & ICT Solutions | Your Digital Partner</title>
+
+<meta name="description" content="Damule Web & ICT Solutions provides professional web development, database management, software development, ICT support and digital solutions.">
+<meta name="keywords" content="Damule Web ICT Solutions, Web Development, Database Management, Software Development, ICT Support">
+<meta name="author" content="Damule Tesfaye">
+
+<link rel="canonical" href="https://damtesf11-a11y.github.io/Damule-Web-ICT/">
+
+<meta name="google-site-verification" content="WqEYJPfhLNCd3_leHgb4985_WtsX1-zgZFnrdrSjQV8">
+
+<meta property="og:title" content="Damule Web & ICT Solutions">
+<meta property="og:description" content="Your Digital Partner - Professional Web and ICT Solutions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://damtesf11-a11y.github.io/Damule-Web-ICT/">
+
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#063b78">
+
+<link rel="icon" type="image/png" href="images/logo.png">
+
+<style>
+:root {
+    --blue: #0755a5;
+    --dark: #062b52;
+    --light: #f3f8ff;
+    --white: #ffffff;
+    --black: #172333;
+    --gray: #64748b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--black);
+    background: var(--white);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    background: var(--dark);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 12px rgba(0,0,0,.15);
+}
+
+.navbar {
+    min-height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.brand img {
+    width: 230px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 5px;
+}
+
+.brand-tagline {
+    color: #dbeafe;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 3px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.nav-links a {
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #60a5fa;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.language-btn {
+    border: 1px solid #ffffff70;
+    background: #0875d1;
+    color: white;
+    padding: 9px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.menu-btn {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #062b52, #0875c9);
+    color: white;
+    padding: 100px 0;
+}
+
+.hero-content {
+    max-width: 760px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 28px;
+    color: #e5f2ff;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 7px;
+    font-weight: bold;
+    margin: 5px 8px 5px 0;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: white;
+    color: var(--dark);
+}
+
+.btn-outline {
+    border: 2px solid white;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    opacity: .9;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 75px 0;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--dark);
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.section-intro {
+    text-align: center;
+    color: var(--gray);
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--light);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.about-content h3 {
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.about-content p {
+    margin-bottom: 13px;
+}
+
+.about-logo {
+    text-align: center;
+}
+
+.about-logo img {
+    width: 85%;
+    max-width: 380px;
+    height: auto;
+}
+
+/* SERVICES */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: white;
+    padding: 27px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.07);
+    border-bottom: 4px solid var(--blue);
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-card .symbol {
+    font-size: 35px;
+    color: var(--blue);
+}
+
+.service-card h3 {
+    color: var(--dark);
+    margin: 10px 0;
+}
+
+/* PROJECTS */
+
+.projects {
+    background: var(--light);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 23px;
+}
+
+.project-card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+
+.project-card h3 {
+    color: var(--blue);
+    margin-bottom: 10px;
+}
+
+.project-label {
+    display: inline-block;
+    background: #e2efff;
+    color: var(--blue);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+/* HOW WE WORK */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.step {
+    padding: 22px;
+    background: var(--light);
+    border-radius: 10px;
+}
+
+.step-number {
+    background: var(--blue);
+    color: white;
+    width: 42px;
+    height: 42px;
+    line-height: 42px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    font-weight: bold;
+}
+
+/* CONTACT */
+
+.contact {
+    background: var(--dark);
+    color: white;
+}
+
+.contact .section-title {
+    color: white;
+}
+
+.contact .section-intro {
+    color: #dbeafe;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.contact-info p {
+    margin: 15px 0;
+    font-size: 16px;
+}
+
+.contact-info a {
+    color: #93c5fd;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.contact-form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.contact-form button {
+    width: 100%;
+    border: 0;
+    cursor: pointer;
+    background: #0875d1;
+    color: white;
+    padding: 14px;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: #031b34;
+    color: white;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+footer a {
+    color: #93c5fd;
+}
+
+/* WHATSAPP FLOAT BUTTON */
+
+.whatsapp-float {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #20bd5a;
+    color: white;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    box-shadow: 0 4px 12px #0003;
+    z-index: 999;
+}
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        min-height: 75px;
+    }
+
+    .brand img {
+        width: 190px;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: var(--dark);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px 6%;
+        gap: 15px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 8px 0;
+    }
+
+    .hero {
+        padding: 70px 0;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .brand img {
+        width: 160px;
+    }
+
+    .language-btn {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .about-content,
+    .services-grid,
+    .projects-grid,
+    .contact-grid,
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 55px 0;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+
+        <a href="#home" class="brand">
+            <div>
+                <img src="images/logo.png"
+                     alt="Damule Web & ICT Solutions logo">
+                <div class="brand-tagline">YOUR DIGITAL PARTNER</div>
+            </div>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home" data-en="Home" data-or="Mana">Home</a>
+            <a href="#about" data-en="About" data-or="Waa'ee Keenya">About</a>
+            <a href="#services" data-en="Services" data-or="Tajaajiloota">Services</a>
+            <a href="#projects" data-en="Projects" data-or="Pirojektoota">Projects</a>
+            <a href="#contact" data-en="Contact" data-or="Nu Qunnamaa">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="language-btn" id="languageBtn" onclick="toggleLanguage()">
+                Afaan Oromoo
+            </button>
+            <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">
+                ☰
+            </button>
+        </div>
+
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <div class="container hero-content">
+
+        <h1 data-en="Professional Web Development & ICT Solutions"
+            data-or="Misooma Weebsaayitii fi Furmaata ICT Ogummaa Qabu">
+            Professional Web Development & ICT Solutions
+        </h1>
+
+        <p data-en="We build modern websites, database systems and digital solutions to help businesses and organizations grow."
+           data-or="Dhaabbilee fi daldaltoonni akka guddatan weebsaayitii ammayyaa, sirna kuusaa ragaa fi furmaata dijitaalaa ijaarra.">
+            We build modern websites, database systems and digital solutions to help businesses and organizations grow.
+        </p>
+
+        <a href="#services" class="btn btn-primary"
+           data-en="Explore Services" data-or="Tajaajiloota Ilaali">
+            Explore Services
+        </a>
+
+        <a href="#contact" class="btn btn-outline"
+           data-en="Contact Us" data-or="Nu Qunnamaa">
+            Contact Us
+        </a>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+    <div class="container">
+
+        <h2 class="section-title"
+            data-en="About Us" data-or="Waa'ee Keenya">
+            About Us
+        </h2>
+
+        <p class="section-intro"
+           data-en="Your trusted partner for modern digital solutions."
+           data-or="Furmaata dijitaalaa ammayyaaf michuu keessan.">
+            Your trusted partner for modern digital solutions.
+        </p>
+
+        <div class="about-content">
+
+            <div>
+                <h3 data-en="Who We Are" data-or="Nuti Eenyu?">Who We Are</h3>
+
+                <p data-en="Damule Web & ICT Solutions provides digital services, professional website development, database management and ICT support. Our goal is to help individuals, businesses and organizations use technology effectively."
+                   data-or="Damule Web & ICT Solutions tajaajila dijitaalaa, misooma weebsaayitii ogummaa qabu, bulchiinsa kuusaa ragaa fi deeggarsa ICT ni kenna. Kaayyoon keenya namoonni, daldaltoonni fi dhaabbileen teeknooloojii sirnaan akka fayyadaman gargaaruudha.">
+                    Damule Web & ICT Solutions provides digital services, professional website development, database management and ICT support. Our goal is to help individuals, businesses and organizations use technology effectively.
+                </p>
+
+                <h3 data-en="Our Mission" data-or="Ergama Keenya">Our Mission</h3>
+
+                <p data-en="To provide reliable, affordable and effective digital solutions."
+                   data-or="Furmaata dijitaalaa amanamaa, gatii madaalawaa fi bu'a qabeessa ta'e kennuudha.">
+                    To provide reliable, affordable and effective digital solutions.
+                </p>
+
+                <h3 data-en="Our Vision" data-or="Mul'ata Keenya">Our Vision</h3>
+
+                <p data-en="To become a trusted technology partner for businesses and organizations."
+                   data-or="Daldaltootaa fi dhaabbileef michuu teeknooloojii amanamaa ta'uudha.">
+                    To become a trusted technology partner for businesses and organizations.
+                </p>
+            </div>
+
+            <div class="about-logo">
+                <img src="images/logo.png" alt="Damule D logo">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+    <div class="container">
+
+        <h2 class="section-title"
+            data-en="Our Services" data-or="Tajaajiloota Keenya">
+            Our Services
+        </h2>
+
+        <p class="section-intro"
+           data-en="We provide practical technology services for individuals, businesses and organizations."
+           data-or="Namoota dhuunfaa, daldaltootaa fi dhaabbileef tajaajila teeknooloojii ni kennina.">
+            We provide practical technology services for individuals, businesses and organizations.
+        </p>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="symbol">🌐</div>
+                <h3 data-en="Web Development" data-or="Misooma Weebsaayitii">Web Development</h3>
+                <p data-en="Modern, responsive and professional websites."
+                   data-or="Weebsaayitii ammayyaa, bilbila irratti hojjetuu fi ogummaa qabu.">
+                    Modern, responsive and professional websites.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="symbol">🗄️</div>
+                <h3 data-en="Database Management" data-or="Bulchiinsa Kuusaa Ragaa">Database Management</h3>
+                <p data-en="Database design, management, backup and recovery."
+                   data-or="Qopheessuu, bulchuu, backup fi deebisanii dhaabuu kuusaa ragaa.">
+                    Database design, management, backup and recovery.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="symbol">💻</div>
+                <h3 data-en="Software Development" data-or="Misooma Software">Software Development</h3>
+                <p data-en="Custom systems for business and institutions."
+                   data-or="Sirna addaa daldalaa fi dhaabbileef qophaa'u.">
+                    Custom systems for business and institutions.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="symbol">🛠️</div>
+                <h3 data-en="ICT Support" data-or="Deeggarsa ICT">ICT Support</h3>
+                <p data-en="Technical support, troubleshooting and maintenance."
+                   data-or="Deeggarsa teeknikaa, rakkoo furuufi suphaa.">
+                    Technical support, troubleshooting and maintenance.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="symbol">📡</div>
+                <h3 data-en="Networking Solutions" data-or="Furmaata Network">Networking Solutions</h3>
+                <p data-en="Network setup and basic network administration."
+                   data-or="Ijaarsa network fi bulchiinsa network.">
+                    Network setup and basic network administration.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="symbol">🎓</div>
+                <h3 data-en="ICT Training" data-or="Leenjii ICT">ICT Training</h3>
+                <p data-en="Practical technology training and digital skills."
+                   data-or="Leenjii teeknooloojii fi dandeettii dijitaalaa.">
+                    Practical technology training and digital skills.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="projects" id="projects">
+    <div class="container">
+
+        <h2 class="section-title"
+            data-en="Our Projects" data-or="Pirojektoota Keenya">
+            Our Projects
+        </h2>
+
+        <p class="section-intro"
+           data-en="Explore selected software and web development projects."
+           data-or="Pirojektoota software fi misooma weebsaayitii keenya ilaalaa.">
+            Explore selected software and web development projects.
+        </p>
+
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <span class="project-label">Web Application</span>
+                <h3 data-en="College Management System"
+                    data-or="Sirna Bulchiinsa Koolleejjii">
+                    College Management System
+                </h3>
+                <p data-en="A system concept for managing students, teachers, departments and academic activities."
+                   data-or="Sirna barattoota, barsiisota, departments fi hojiiwwan barnootaa bulchuuf qophaa'e.">
+                    A system concept for managing students, teachers, departments and academic activities.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-label">Web Application</span>
+                <h3 data-en="Online Examination System"
+                    data-or="Sirna Qormaata Online">
+                    Online Examination System
+                </h3>
+                <p data-en="An online examination system concept for questions, exams and results management."
+                   data-or="Sirna qormaata online gaaffilee, qormaataa fi bu'aa bulchuuf qophaa'e.">
+                    An online examination system concept for questions, exams and results management.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-label">Website</span>
+                <h3 data-en="Business Websites" data-or="Weebsaayitii Daldalaa">
+                    Business Websites
+                </h3>
+                <p data-en="Professional websites for businesses and organizations."
+                   data-or="Weebsaayitii ogummaa qabu daldalaa fi dhaabbileef.">
+                    Professional websites for businesses and organizations.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <span class="project-label">Database System</span>
+                <h3 data-en="Database Solutions" data-or="Furmaata Kuusaa Ragaa">
+                    Database Solutions
+                </h3>
+                <p data-en="Organized database solutions for storing and managing information."
+                   data-or="Odeeffannoo kuusuu fi bulchuuf furmaata kuusaa ragaa.">
+                    Organized database solutions for storing and managing information.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- HOW WE WORK -->
+
+<section>
+    <div class="container">
+
+        <h2 class="section-title"
+            data-en="How We Work" data-or="Akkaataa Itti Hojjennu">
+            How We Work
+        </h2>
+
+        <p class="section-intro"
+           data-en="A simple process to turn your ideas into digital solutions."
+           data-or="Yaada keessan gara furmaata dijitaalaatti jijjiiruuf adeemsa salphaa.">
+            A simple process to turn your ideas into digital solutions.
+        </p>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3 data-en="Discussion" data-or="Mari'achuu">Discussion</h3>
+                <p data-en="We understand your needs."
+                   data-or="Fedhii keessan hubanna.">We understand your needs.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3 data-en="Planning" data-or="Karoorsuu">Planning</h3>
+                <p data-en="We prepare the project plan."
+                   data-or="Karoora pirojektii qopheessina.">We prepare the project plan.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3 data-en="Development" data-or="Misoomsuu">Development</h3>
+                <p data-en="We build your solution."
+                   data-or="Furmaata keessan ijaarra.">We build your solution.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3 data-en="Delivery" data-or="Geessisuu">Delivery</h3>
+                <p data-en="We deliver and support."
+                   data-or="Furmaata geessinee deeggarsa kennina.">We deliver and support.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+    <div class="container">
+
+        <h2 class="section-title"
+            data-en="Contact Us" data-or="Nu Qunnamaa">
+            Contact Us
+        </h2>
+
+        <p class="section-intro"
+           data-en="Have a project or need a digital solution? Get in touch with us."
+           data-or="Pirojektii qabduu yookaan furmaata dijitaalaa barbaadduu? Nu qunnamaa.">
+            Have a project or need a digital solution? Get in touch with us.
+        </p>
+
+        <div class="contact-grid">
+
+            <div class="contact-info">
+
+                <p>📞 <strong>Phone:</strong>
+                    <a href="tel:+251910931757">+251 910 931 757</a>
+                </p>
+
+                <p>🟢 <strong>WhatsApp:</strong>
+                    <a href="https://wa.me/251910931757" target="_blank" rel="noopener">
+                        Chat on WhatsApp
+                    </a>
+                </p>
+
+                <p>✉️ <strong>Email:</strong>
+                    <a href="mailto:damtesf11@gmail.com">damtesf11@gmail.com</a>
+                </p>
+
+                <p>🌐 <strong>Website:</strong>
+                    <a href="https://damtesf11-a11y.github.io/Damule-Web-ICT/" target="_blank" rel="noopener">
+                        Visit Website
+                    </a>
+                </p>
+
+                <p><strong>YOUR DIGITAL PARTNER</strong></p>
+
+            </div>
+
+            <form class="contact-form" onsubmit="sendWhatsApp(event)">
+
+                <input type="text" id="name" placeholder="Your Name" required>
+
+                <input type="email" id="email" placeholder="Your Email" required>
+
+                <textarea id="message" placeholder="Your Message" required></textarea>
+
+                <button type="submit"
+                        data-en="Send Message via WhatsApp"
+                        data-or="Ergaa WhatsApp'n Ergi">
+                    Send Message via WhatsApp
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p><strong>Damule Web & ICT Solutions</strong></p>
+    <p>YOUR DIGITAL PARTNER</p>
+    <p>© 2026 Damule Web & ICT Solutions. All Rights Reserved.</p>
+    <p>Developed by Damule Tesfaye</p>
+</footer>
+
+<a class="whatsapp-float"
+   href="https://wa.me/251910931757"
+   target="_blank"
+   rel="noopener"
+   aria-label="Chat on WhatsApp">☎</a>
+
+<script>
+
+/* MOBILE MENU */
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+/* CLOSE MENU AFTER CLICK */
+
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        document.getElementById("navLinks").classList.remove("active");
+    });
+});
+
+/* LANGUAGE SWITCH */
+
+let currentLanguage = "en";
+
+function toggleLanguage() {
+
+    currentLanguage = currentLanguage === "en" ? "or" : "en";
+
+    document.querySelectorAll("[data-en]").forEach(function(element) {
+        element.textContent = element.getAttribute("data-" + currentLanguage);
+    });
+
+    document.documentElement.lang =
+        currentLanguage === "en" ? "en" : "om";
+
+    document.getElementById("languageBtn").textContent =
+        currentLanguage === "en" ? "Afaan Oromoo" : "English";
+}
+
+/* WHATSAPP CONTACT FORM */
+
+function sendWhatsApp(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+        alert("Please complete all fields.");
+        return;
+    }
+
+    const text =
+        "Hello Damule Web & ICT Solutions.%0A%0A" +
+        "Name: " + encodeURIComponent(name) + "%0A" +
+        "Email: " + encodeURIComponent(email) + "%0A" +
+        "Message: " + encodeURIComponent(message);
+
+    const whatsappURL =
+        "https://wa.me/251910931757?text=" + text;
+
+    window.open(whatsappURL, "_blank");
+}
+
+</script>
+
+</body>
+</html>
