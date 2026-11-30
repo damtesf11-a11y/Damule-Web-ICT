@@ -1,0 +1,96 @@
+CREATE TABLE IF NOT EXISTS users (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ full_name VARCHAR(150) NOT NULL,
+ email VARCHAR(190) NOT NULL UNIQUE,
+ password_hash VARCHAR(255) NOT NULL,
+ role ENUM('super_admin','regional_admin','institution_admin','examiner','student') NOT NULL,
+ region_id INT UNSIGNED NULL,
+ institution_id INT UNSIGNED NULL,
+ status ENUM('active','inactive') NOT NULL DEFAULT 'active',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS regions (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(120) NOT NULL UNIQUE,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS institutions (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ region_id INT UNSIGNED NULL,
+ name VARCHAR(180) NOT NULL,
+ institution_code VARCHAR(50) NOT NULL UNIQUE,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_inst_region FOREIGN KEY (region_id) REFERENCES regions(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS subjects (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(150) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS exams (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ title VARCHAR(180) NOT NULL,
+ subject_id INT UNSIGNED NULL,
+ description TEXT NULL,
+ duration_minutes SMALLINT UNSIGNED NOT NULL DEFAULT 60,
+ total_marks DECIMAL(8,2) NOT NULL DEFAULT 0,
+ start_at DATETIME NULL,
+ end_at DATETIME NULL,
+ status ENUM('draft','published','closed') NOT NULL DEFAULT 'draft',
+ created_by INT UNSIGNED NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_exam_subject FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE SET NULL,
+ CONSTRAINT fk_exam_creator FOREIGN KEY (created_by) REFERENCES users(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS questions (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ exam_id INT UNSIGNED NOT NULL,
+ question_text TEXT NOT NULL,
+ option_a VARCHAR(500) NOT NULL,
+ option_b VARCHAR(500) NOT NULL,
+ option_c VARCHAR(500) NOT NULL,
+ option_d VARCHAR(500) NOT NULL,
+ correct_option ENUM('A','B','C','D') NOT NULL,
+ marks DECIMAL(6,2) NOT NULL DEFAULT 1,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_question_exam FOREIGN KEY (exam_id) REFERENCES exams(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS exam_attempts (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ exam_id INT UNSIGNED NOT NULL,
+ student_id INT UNSIGNED NOT NULL,
+ started_at DATETIME NOT NULL,
+ submitted_at DATETIME NULL,
+ score DECIMAL(8,2) NULL,
+ status ENUM('in_progress','submitted','graded') NOT NULL DEFAULT 'in_progress',
+ UNIQUE KEY uq_student_exam (exam_id, student_id),
+ CONSTRAINT fk_attempt_exam FOREIGN KEY (exam_id) REFERENCES exams(id),
+ CONSTRAINT fk_attempt_student FOREIGN KEY (student_id) REFERENCES users(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS student_answers (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ attempt_id BIGINT UNSIGNED NOT NULL,
+ question_id INT UNSIGNED NOT NULL,
+ selected_option ENUM('A','B','C','D') NULL,
+ is_correct TINYINT(1) NOT NULL DEFAULT 0,
+ awarded_marks DECIMAL(6,2) NOT NULL DEFAULT 0,
+ UNIQUE KEY uq_attempt_question (attempt_id, question_id),
+ CONSTRAINT fk_answer_attempt FOREIGN KEY (attempt_id) REFERENCES exam_attempts(id) ON DELETE CASCADE,
+ CONSTRAINT fk_answer_question FOREIGN KEY (question_id) REFERENCES questions(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS audit_logs (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ user_id INT UNSIGNED NULL,
+ action VARCHAR(190) NOT NULL,
+ details TEXT NULL,
+ ip_address VARCHAR(45) NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_log_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
