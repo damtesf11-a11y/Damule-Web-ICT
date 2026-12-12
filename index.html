@@ -1,723 +1,310 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Damule Web & ICT Solutions | Web Development & ICT Services</title>
-
-<meta name="description" content="Damule Web & ICT Solutions provides professional web development, website design, online examination systems, database management, software development and ICT support in Ethiopia. Misooma weebsaayitii fi tajaajila ICT.">
-
-<meta name="keywords" content="Damule Web ICT Solutions, Damule Tesfaye, Web Development Ethiopia, Website Design, Online Examination System, Database Management, PHP MySQL, ICT Support, Afaan Oromoo, Misooma Weebsaayitii, Tajaajila ICT">
-
-<meta name="author" content="Damule Tesfaye">
-<meta name="robots" content="index, follow, max-image-preview:large">
-
-<link rel="canonical" href="https://damtesf11-a11y.github.io/Damule-Web-ICT/">
-
-<meta name="google-site-verification" content="WqEYJPfhLNCd3_leHgb4985_WtsX1-zgZFnrdrSjQV8">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="Damule Web & ICT Solutions">
-<meta property="og:description" content="Professional Web Development, Database Management, Online Examination Systems and ICT Solutions.">
-<meta property="og:url" content="https://damtesf11-a11y.github.io/Damule-Web-ICT/">
-<meta property="og:site_name" content="Damule Web & ICT Solutions">
-<meta property="og:locale" content="en_US">
-
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Damule Web & ICT Solutions">
-<meta name="twitter:description" content="Professional Web Development and ICT Solutions in Ethiopia.">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Damule Web & ICT Solutions",
-  "url": "https://damtesf11-a11y.github.io/Damule-Web-ICT/",
-  "description": "Professional website development, online examination systems, database management and ICT support.",
-  "email": "damtesf11@gmail.com",
-  "telephone": "+251910931757",
-  "founder": {
-    "@type": "Person",
-    "name": "Damule Tesfaye"
-  },
-  "areaServed": "Ethiopia",
-  "knowsLanguage": ["English", "Afaan Oromoo"],
-  "sameAs": [
-    "https://github.com/damtesf11-a11y"
-  ]
-}
-</script>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-    color: #263445;
-    background: #f5f8fc;
-}
-
-header {
-    background: #073b75;
-    color: white;
-    padding: 15px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.logo {
-    font-size: 21px;
-    font-weight: bold;
-}
-
-nav {
-    display: flex;
-    gap: 20px;
-    align-items: center;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-nav a:hover {
-    color: #8ed0ff;
-}
-
-.menu-btn {
-    display: none;
-    font-size: 28px;
-    background: none;
-    color: white;
-    border: none;
-    cursor: pointer;
-}
-
-.language {
-    padding: 7px 12px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.hero {
-    min-height: 520px;
-    padding: 100px 7%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    color: white;
-    background: linear-gradient(120deg, #073b75, #087fc1);
-}
-
-.hero h1 {
-    font-size: 43px;
-    max-width: 750px;
-    margin-bottom: 20px;
-}
-
-.hero p {
-    font-size: 19px;
-    max-width: 650px;
-    margin-bottom: 25px;
-}
-
-.btn {
-    display: inline-block;
-    background: #ffffff;
-    color: #073b75;
-    padding: 12px 20px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: bold;
-    margin: 5px;
-    border: 2px solid white;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    background: #dceeff;
-    transform: translateY(-2px);
-}
-
-.btn-primary {
-    background: #073b75;
-    color: white;
-    border-color: #073b75;
-}
-
-.btn-primary:hover {
-    background: #087fc1;
-    color: white;
-}
-
-.btn-disabled {
-    background: #e5eaf0;
-    color: #687789;
-    border-color: #e5eaf0;
-    cursor: not-allowed;
-    pointer-events: none;
-}
-
-section {
-    padding: 65px 7%;
-}
-
-.section-title {
-    text-align: center;
-    color: #073b75;
-    font-size: 31px;
-    margin-bottom: 30px;
-}
-
-.about {
-    background: white;
-    text-align: center;
-}
-
-.about p {
-    max-width: 850px;
-    margin: auto;
-    font-size: 17px;
-}
-
-.section-intro {
-    max-width: 800px;
-    margin: -15px auto 30px;
-    text-align: center;
-    color: #536477;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 22px;
-}
-
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
-    border-bottom: 4px solid #087fc1;
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-}
-
-.card h3 {
-    color: #073b75;
-    margin-bottom: 12px;
-}
-
-.featured-card {
-    border: 2px solid #087fc1;
-    border-bottom: 5px solid #087fc1;
-}
-
-.projects {
-    background: white;
-}
-
-.project-label {
-    display: inline-block;
-    background: #e5f3ff;
-    color: #073b75;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 12px;
-}
-
-.project-buttons {
-    margin-top: 15px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-}
-
-.project-buttons .btn {
-    font-size: 13px;
-    padding: 10px 13px;
-    margin: 3px 0;
-}
-
-.project-details {
-    background: #f0f6fc;
-}
-
-.details-box {
-    max-width: 900px;
-    margin: auto;
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-}
-
-.details-box h3 {
-    color: #073b75;
-    margin: 18px 0 8px;
-}
-
-.details-box ul {
-    padding-left: 22px;
-}
-
-.details-box li {
-    margin: 7px 0;
-}
-
-.contact {
-    background: #eaf3fc;
-}
-
-.contact-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 25px;
-}
-
-.contact-info, .contact-form {
-    background: white;
-    padding: 25px;
-    border-radius: 10px;
-}
-
-.contact-info p {
-    margin: 12px 0;
-    overflow-wrap: anywhere;
-}
-
-input, textarea {
-    width: 100%;
-    padding: 13px;
-    margin: 8px 0;
-    border: 1px solid #ccd7e3;
-    border-radius: 5px;
-    font-size: 15px;
-}
-
-textarea {
-    min-height: 120px;
-    resize: vertical;
-}
-
-button.submit {
-    background: #073b75;
-    color: white;
-    border: none;
-    padding: 13px 22px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-footer {
-    background: #052b55;
-    color: white;
-    text-align: center;
-    padding: 25px;
-}
-
-footer a {
-    color: #8ed0ff;
-    text-decoration: none;
-}
-
-@media(max-width: 768px) {
-    header {
-        flex-wrap: wrap;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Damule Tesfaye – Web Developer. Web development, database administration and ICT solutions in Ethiopia.">
+  <meta name="keywords" content="Damule Tesfaye, Web Developer, Web Development, Database Administration, PHP, MySQL, ICT Ethiopia">
+  <meta name="author" content="Damule Tesfaye">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://damuleweb.great-site.net/">
+  <meta property="og:title" content="Damule Tesfaye | Web Developer">
+  <meta property="og:description" content="Web development, database administration and ICT solutions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://damuleweb.great-site.net/">
+  <title>Damule Tesfaye | Web Developer</title>
+  <style>
+    :root {
+      --navy: #082f5f;
+      --blue: #087fc1;
+      --sky: #eaf5ff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --white: #fff;
+      --surface: #f5f8fc;
+      --line: #dce6f0;
+      --shadow: 0 12px 32px rgba(8, 47, 95, .09);
     }
-
-    .menu-btn {
-        display: block;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body { font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--surface); line-height: 1.7; }
+    a { color: inherit; }
+    .container { width: min(1120px, 90%); margin: auto; }
+    header { position: sticky; top: 0; z-index: 1000; background: rgba(8,47,95,.97); color: var(--white); box-shadow: 0 4px 18px rgba(0,0,0,.12); }
+    .nav-wrap { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; line-height: 1.2; }
+    .brand-mark { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 12px; background: linear-gradient(135deg,#22a5e8,#fff); color: var(--navy); font-size: 17px; }
+    .brand small { display: block; color: #b9ddf7; font-size: 11px; font-weight: 500; margin-top: 4px; }
+    nav { display: flex; align-items: center; gap: 22px; }
+    nav a { color: white; text-decoration: none; font-size: 14px; font-weight: 700; }
+    nav a:hover { color: #8ed0ff; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-btn, .menu-btn { border: 1px solid rgba(255,255,255,.45); color: white; background: transparent; border-radius: 8px; padding: 9px 12px; cursor: pointer; font-weight: 700; }
+    .menu-btn { display: none; font-size: 20px; }
+    .hero { color: white; background: radial-gradient(circle at 85% 20%,rgba(61,178,235,.38),transparent 30%), linear-gradient(125deg,#06284f,#075b9c 65%,#0788c6); padding: 105px 0 100px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.4fr .8fr; align-items: center; gap: 50px; }
+    .eyebrow { display: inline-block; padding: 7px 13px; border: 1px solid rgba(255,255,255,.35); border-radius: 30px; color: #d9f0ff; font-size: 13px; margin-bottom: 20px; }
+    h1 { font-size: clamp(38px,6vw,62px); line-height: 1.12; letter-spacing: -1.5px; margin-bottom: 20px; }
+    .hero h1 span { color: #8ed0ff; }
+    .hero-copy { color: #e1effb; max-width: 650px; font-size: 18px; margin-bottom: 28px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-block; border: 2px solid transparent; border-radius: 9px; padding: 12px 19px; font-weight: 800; text-decoration: none; transition: .2s; cursor: pointer; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-light { background: white; color: var(--navy); }
+    .btn-outline { border-color: rgba(255,255,255,.75); color: white; }
+    .profile-card { background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.25); border-radius: 24px; padding: 30px; text-align: center; backdrop-filter: blur(8px); box-shadow: 0 20px 45px rgba(0,0,0,.13); }
+    .profile-icon { width: 125px; height: 125px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg,#fff,#a9dcfb); color: var(--navy); font-size: 43px; font-weight: 900; border: 5px solid rgba(255,255,255,.45); }
+    .profile-card h2 { font-size: 22px; margin-bottom: 5px; }
+    .profile-card p { color: #d9efff; font-size: 14px; }
+    section { padding: 78px 0; }
+    .section-heading { text-align: center; max-width: 720px; margin: 0 auto 38px; }
+    .section-heading .kicker { color: var(--blue); font-weight: 800; text-transform: uppercase; font-size: 12px; letter-spacing: 1.6px; }
+    .section-heading h2 { color: var(--navy); font-size: clamp(28px,4vw,38px); line-height: 1.2; margin: 8px 0 12px; }
+    .section-heading p { color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: center; }
+    .about-panel, .info-panel { background: white; padding: 30px; border-radius: 18px; box-shadow: var(--shadow); }
+    .about-panel h3, .info-panel h3 { color: var(--navy); margin-bottom: 12px; font-size: 22px; }
+    .about-panel p { color: var(--muted); }
+    .skill-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    .skill { background: var(--sky); color: var(--navy); padding: 11px 13px; border-radius: 9px; font-weight: 700; font-size: 14px; }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 25px; box-shadow: var(--shadow); transition: .2s; }
+    .card:hover { transform: translateY(-5px); border-color: #9acff0; }
+    .card-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: var(--sky); color: var(--blue); font-size: 23px; margin-bottom: 17px; }
+    .card h3 { color: var(--navy); margin-bottom: 9px; font-size: 19px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .projects-section { background: white; }
+    .tag { display: inline-block; background: var(--sky); color: var(--navy); border-radius: 30px; padding: 5px 10px; font-size: 11px; font-weight: 800; margin-bottom: 12px; }
+    .project-link { display: inline-block; margin-top: 16px; color: var(--blue); font-weight: 800; text-decoration: none; }
+    .project-link:hover { text-decoration: underline; }
+    .contact-section { background: #eaf3fc; }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 22px; }
+    .contact-card, .contact-form { background: white; padding: 28px; border-radius: 17px; box-shadow: var(--shadow); }
+    .contact-card h3, .contact-form h3 { color: var(--navy); margin-bottom: 16px; }
+    .contact-item { margin: 15px 0; overflow-wrap: anywhere; }
+    .contact-item strong { display: block; color: var(--navy); font-size: 13px; }
+    .contact-item a { color: var(--blue); text-decoration: none; }
+    label { display: block; color: var(--navy); font-size: 13px; font-weight: 800; margin: 12px 0 5px; }
+    input, textarea { width: 100%; padding: 13px 14px; border: 1px solid #cbd8e5; border-radius: 8px; font: inherit; font-size: 14px; outline: none; }
+    input:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(8,127,193,.12); }
+    textarea { min-height: 130px; resize: vertical; }
+    .btn-primary { background: var(--navy); color: white; margin-top: 14px; }
+    .btn-primary:hover { background: var(--blue); }
+    footer { background: #052444; color: #d8e8f6; padding: 28px 0; text-align: center; font-size: 13px; }
+    footer strong { color: white; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin: 12px 0; }
+    .footer-links a { color: #9bd7ff; text-decoration: none; }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .profile-card { max-width: 390px; }
+      .cards { grid-template-columns: repeat(2,1fr); }
+      nav { gap: 13px; }
     }
-
-    nav {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        padding: 20px 0;
-        align-items: flex-start;
+    @media (max-width: 680px) {
+      .nav-wrap { min-height: 66px; flex-wrap: wrap; padding: 10px 0; }
+      .menu-btn { display: inline-block; }
+      nav { display: none; width: 100%; flex-direction: column; align-items: flex-start; padding: 12px 0 8px; }
+      nav.open { display: flex; }
+      .nav-actions { margin-left: auto; }
+      .hero { padding: 72px 0; }
+      .hero-copy { font-size: 16px; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+      section { padding: 60px 0; }
+      .skill-list { grid-template-columns: 1fr 1fr; }
     }
-
-    nav.active {
-        display: flex;
-    }
-
-    .hero {
-        padding: 75px 7%;
-        min-height: 430px;
-    }
-
-    .hero h1 {
-        font-size: 32px;
-    }
-
-    .hero p {
-        font-size: 17px;
-    }
-
-    .section-title {
-        font-size: 26px;
-    }
-
-    .project-buttons {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-}
-</style>
+  </style>
 </head>
-
 <body>
-
 <header>
-    <div class="logo">Damule Web & ICT Solutions</div>
-
-    <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
-
+  <div class="container nav-wrap">
+    <a class="brand" href="#home" aria-label="Damule Tesfaye home">
+      <span class="brand-mark">DT</span>
+      <span>Damule Tesfaye<small>WEB DEVELOPER</small></span>
+    </a>
+    <div class="nav-actions">
+      <button class="lang-btn" id="languageButton" type="button" onclick="toggleLanguage()">Afaan Oromoo</button>
+      <button class="menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
+    </div>
     <nav id="navigation">
-        <a href="#home" data-en="Home" data-om="Mana">Home</a>
-        <a href="#about" data-en="About" data-om="Waa'ee Keenya">About</a>
-        <a href="#services" data-en="Services" data-om="Tajaajiloota">Services</a>
-        <a href="#projects" data-en="Projects" data-om="Pirojektoota">Projects</a>
-        <a href="#contact" data-en="Contact" data-om="Nu Qunnamaa">Contact</a>
-        <button class="language" onclick="changeLanguage()">Afaan Oromoo</button>
+      <a href="#home" data-en="Home" data-om="Mana">Home</a>
+      <a href="#about" data-en="About" data-om="Waa'ee Koo">About</a>
+      <a href="#services" data-en="Services" data-om="Tajaajiloota">Services</a>
+      <a href="#projects" data-en="Projects" data-om="Pirojektoota">Projects</a>
+      <a href="#contact" data-en="Contact" data-om="Na Qunnamaa">Contact</a>
     </nav>
+  </div>
 </header>
 
-<section class="hero" id="home">
-    <h1 data-en="Professional Web Development & ICT Solutions"
-        data-om="Misooma Weebsaayitii fi Furmaata ICT Ogummaa">
-        Professional Web Development & ICT Solutions
-    </h1>
-
-    <p data-en="We build modern websites, database systems and digital solutions to help businesses and organizations grow."
-       data-om="Dhaabbilee fi daldaltootaaf weebsaayitii ammayyaa, sirna kuusdeetaa fi furmaata dijitaalaa ijaarra.">
-       We build modern websites, database systems and digital solutions to help businesses and organizations grow.
-    </p>
-
-    <div>
-        <a href="#services" class="btn"
-           data-en="Explore Services" data-om="Tajaajiloota Ilaali">Explore Services</a>
-
-        <a href="#contact" class="btn"
-           data-en="Contact Us" data-om="Nu Qunnamaa">Contact Us</a>
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow" data-en="WELCOME TO MY PROFESSIONAL WEBSITE" data-om="GARA WEBSITE OGUMMAA KOOTTI BAGA NAGaan DHUFTAN">WELCOME TO MY PROFESSIONAL WEBSITE</span>
+        <h1 data-en-html="Hello, I'm <span>Damule Tesfaye</span>" data-om-html="Akkam, ani <span>Damule Tesfaye</span> dha">Hello, I'm <span>Damule Tesfaye</span></h1>
+        <p class="hero-copy" data-en="Web Developer & Database Administrator. I build responsive websites, useful web applications and organized database systems for people and organizations." data-om="Web Developer fi Database Administrator dha. Namoota dhuunfaa fi dhaabbileef weebsaayitii, application fi sirna kuusdeetaa ijaara.">Web Developer & Database Administrator. I build responsive websites, useful web applications and organized database systems for people and organizations.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-light" href="#projects" data-en="Explore My Projects" data-om="Pirojektoota Koo Ilaali">Explore My Projects</a>
+          <a class="btn btn-outline" href="#contact" data-en="Contact Me" data-om="Na Qunnamaa">Contact Me</a>
+        </div>
+      </div>
+      <aside class="profile-card">
+        <div class="profile-icon">DT</div>
+        <h2>Damule Tesfaye</h2>
+        <p data-en="Web Developer" data-om="Misoomsaa Weebsaayitii">Web Developer</p>
+        <p data-en="Web Development • Database Administration" data-om="Misooma Weebsaayitii • Bulchiinsa Kuusdeetaa">Web Development • Database Administration</p>
+      </aside>
     </div>
-</section>
+  </section>
 
-<section class="about" id="about">
-    <h2 class="section-title" data-en="About Us" data-om="Waa'ee Keenya">About Us</h2>
-
-    <p data-en="Damule Web & ICT Solutions provides digital services, professional website development, database management and ICT support. Our goal is to help individuals, businesses and organizations use technology effectively."
-       data-om="Damule Web & ICT Solutions tajaajila dijitaalaa, misooma weebsaayitii ogummaa, bulchiinsa kuusdeetaa fi deeggarsa ICT kenna. Kaayyoon keenya namoota dhuunfaa, daldaltootaa fi dhaabbileen teeknooloojii sirriitti akka fayyadaman gargaaruudha.">
-       Damule Web & ICT Solutions provides digital services, professional website development, database management and ICT support. Our goal is to help individuals, businesses and organizations use technology effectively.
-    </p>
-</section>
-
-<section id="services">
-    <h2 class="section-title" data-en="Our Services" data-om="Tajaajiloota Keenya">Our Services</h2>
-
-    <p class="section-intro"
-       data-en="We provide practical technology services for individuals, businesses and organizations."
-       data-om="Namoota dhuunfaa, daldaltootaa fi dhaabbileef tajaajila teeknooloojii qabatamaa ni kennina.">
-       We provide practical technology services for individuals, businesses and organizations.
-    </p>
-
-    <div class="cards">
-
-        <div class="card featured-card">
-            <h3 data-en="Web Development" data-om="Misooma Weebsaayitii">Web Development</h3>
-            <p data-en="Designing and developing modern, responsive websites and web applications for businesses, schools and organizations."
-               data-om="Daldaltoota, manneen barnootaa fi dhaabbileef weebsaayitii fi application ammayyaa ijaaruu fi dizaayinii gochuu.">
-               Designing and developing modern, responsive websites and web applications for businesses, schools and organizations.
-            </p>
-            <p><a href="#projects" class="btn btn-primary"
-                  data-en="View Web Projects" data-om="Pirojektoota Weeb Ilaali">View Web Projects</a></p>
+  <section id="about">
+    <div class="container">
+      <div class="section-heading">
+        <span class="kicker" data-en="GET TO KNOW ME" data-om="NA BARAA">GET TO KNOW ME</span>
+        <h2 data-en="About Me" data-om="Waa'ee Koo">About Me</h2>
+        <p data-en="Technology, creativity and practical digital solutions." data-om="Teeknooloojii, kalaqa fi furmaata dijitaalaa qabatamaa.">Technology, creativity and practical digital solutions.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-panel">
+          <h3 data-en="Who I Am" data-om="Ani Eenyu?">Who I Am</h3>
+          <p data-en="My name is Damule Tesfaye. I am focused on web development and database administration. I enjoy creating clear, useful and easy-to-use digital systems that help people and organizations." data-om="Maqaan koo Damule Tesfaye dha. Misooma weebsaayitii fi bulchiinsa kuusdeetaa irratti xiyyeeffadha. Sirna dijitaalaa salphaa fi faayidaa qabu namootaa fi dhaabbilee gargaaru uumuu nan jaalladha.">My name is Damule Tesfaye. I am focused on web development and database administration. I enjoy creating clear, useful and easy-to-use digital systems that help people and organizations.</p>
         </div>
-
-        <div class="card">
-            <h3 data-en="Database Management" data-om="Bulchiinsa Kuusdeetaa">Database Management</h3>
-            <p data-en="Database design, development, maintenance, backup and management."
-               data-om="Dizaayinii, misooma, suphaa, backup fi bulchiinsa kuusdeetaa.">
-               Database design, development, maintenance, backup and management.
-            </p>
+        <div class="info-panel">
+          <h3 data-en="My Technical Skills" data-om="Dandeettii Teeknikaa Koo">My Technical Skills</h3>
+          <div class="skill-list">
+            <div class="skill">HTML & CSS</div><div class="skill">JavaScript</div>
+            <div class="skill">PHP</div><div class="skill">MySQL</div>
+            <div class="skill">Responsive Design</div><div class="skill">ICT Support</div>
+          </div>
         </div>
-
-        <div class="card">
-            <h3 data-en="ICT Support" data-om="Deeggarsa ICT">ICT Support</h3>
-            <p data-en="Computer troubleshooting, software installation and technical support."
-               data-om="Rakkoo kompiitaraa furuu, software fe'uu fi deeggarsa teeknikaa.">
-               Computer troubleshooting, software installation and technical support.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3 data-en="System Development" data-om="Misooma Sirna">System Development</h3>
-            <p data-en="Custom information management systems for organizations and businesses."
-               data-om="Dhaabbilee fi daldaltootaaf sirna bulchiinsa odeeffannoo addaa ijaaruu.">
-               Custom information management systems for organizations and businesses.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3 data-en="ICT Training" data-om="Leenjii ICT">ICT Training</h3>
-            <p data-en="Practical training in computer applications, web technologies and digital skills."
-               data-om="Leenjii qabatamaa application kompiitaraa, teeknooloojii weebii fi dandeettii dijitaalaa.">
-               Practical training in computer applications, web technologies and digital skills.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3 data-en="Networking Solutions" data-om="Furmaata Networking">Networking Solutions</h3>
-            <p data-en="Basic network setup, configuration and troubleshooting support."
-               data-om="Ijaarsa network bu'uuraa, qindeessuu fi rakkoo network furuu.">
-               Basic network setup, configuration and troubleshooting support.
-            </p>
-        </div>
-
+      </div>
     </div>
-</section>
+  </section>
 
-<section class="projects" id="projects">
-    <h2 class="section-title" data-en="Our Projects" data-om="Pirojektoota Keenya">Our Projects</h2>
-
-    <p class="section-intro"
-       data-en="Explore selected software and web development projects."
-       data-om="Pirojektoota software fi misooma weebsaayitii filataman ilaalaa.">
-       Explore selected software and web development projects.
-    </p>
-
-    <div class="cards">
-
-        <div class="card">
-            <span class="project-label">Management System</span>
-            <h3>College Management System</h3>
-            <p data-en="An integrated system concept for managing college activities, students, teachers and academic information."
-               data-om="Yaada sirna hojii kolleejjii, barattoota, barsiisota fi odeeffannoo barnootaa bulchu.">
-               An integrated system concept for managing college activities, students, teachers and academic information.
-            </p>
-        </div>
-
-        <div class="card featured-card" id="exam-project">
-            <span class="project-label">Featured Web Project</span>
-            <h3>Online Examination System</h3>
-
-            <p data-en="A web-based examination management system concept for managing questions, online exams, students and examination results."
-               data-om="Yaada sirna qormaata weebii gaaffilee, qormaata online, barattootaa fi bu'aa qormaataa bulchu.">
-               A web-based examination management system concept for managing questions, online exams, students and examination results.
-            </p>
-
-            <div class="project-buttons">
-                <a href="#exam-details" class="btn btn-primary"
-                   data-en="1. View Project" data-om="1. Pirojektii Ilaali">
-                   1. View Project
-                </a>
-
-                <span class="btn btn-disabled"
-                      title="Live demo link will be added when ready"
-                      data-en="2. Live Demo - Coming Soon"
-                      data-om="2. Live Demo - Booda">
-                    2. Live Demo - Coming Soon
-                </span>
-
-                <span class="btn btn-disabled"
-                      title="GitHub source code link will be added when ready"
-                      data-en="3. GitHub Code - Coming Soon"
-                      data-om="3. GitHub Code - Booda">
-                    3. GitHub Code - Coming Soon
-                </span>
-            </div>
-        </div>
-
-        <div class="card">
-            <span class="project-label">Web Development</span>
-            <h3>Business Websites</h3>
-            <p data-en="Modern and responsive websites for businesses, professionals and organizations."
-               data-om="Daldaltoota, ogeessota fi dhaabbileef weebsaayitii ammayyaa fi meeshaalee hunda irratti hojjetu.">
-               Modern and responsive websites for businesses, professionals and organizations.
-            </p>
-        </div>
-
+  <section id="services" style="background:#f0f6fc">
+    <div class="container">
+      <div class="section-heading">
+        <span class="kicker" data-en="WHAT I DO" data-om="HOJIIWWAN KOO">WHAT I DO</span>
+        <h2 data-en="My Services" data-om="Tajaajiloota Koo">My Services</h2>
+        <p data-en="Practical digital services designed around your needs." data-om="Tajaajiloota dijitaalaa fedhii keessan irratti hundaa'an.">Practical digital services designed around your needs.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="card-icon">⌘</div><h3 data-en="Web Development" data-om="Misooma Weebsaayitii">Web Development</h3><p data-en="Responsive websites and web applications for businesses, schools and organizations." data-om="Daldaltoota, manneen barnootaa fi dhaabbileef weebsaayitii fi application bilbila irratti hojjetan.">Responsive websites and web applications for businesses, schools and organizations.</p></article>
+        <article class="card"><div class="card-icon">▤</div><h3 data-en="Database Administration" data-om="Bulchiinsa Kuusdeetaa">Database Administration</h3><p data-en="Database design, organization, maintenance, backup and management using suitable tools." data-om="Dizaayinii, qindeessuu, suphaa, backup fi bulchiinsa kuusdeetaa.">Database design, organization, maintenance, backup and management using suitable tools.</p></article>
+        <article class="card"><div class="card-icon">⚙</div><h3 data-en="System Development" data-om="Misooma Sirnaa">System Development</h3><p data-en="Custom information systems to help manage activities, records and workflows." data-om="Hojiiwwan, galmeewwanii fi adeemsa hojii bulchuuf sirna odeeffannoo addaa ijaaruu.">Custom information systems to help manage activities, records and workflows.</p></article>
+        <article class="card"><div class="card-icon">▣</div><h3 data-en="Online Examination Systems" data-om="Sirna Qormaata Online">Online Examination Systems</h3><p data-en="Web-based examination tools for questions, student attempts and result management." data-om="Gaaffilee, yaalii barattootaa fi bu'aa qormaataa bulchuuf meeshaalee qormaataa weebii.">Web-based examination tools for questions, student attempts and result management.</p></article>
+        <article class="card"><div class="card-icon">▧</div><h3 data-en="ICT Support" data-om="Deeggarsa ICT">ICT Support</h3><p data-en="Basic computer troubleshooting, software installation and technical guidance." data-om="Rakkoo kompiitaraa furuu, software fe'uu fi gorsa teeknikaa bu'uuraa.">Basic computer troubleshooting, software installation and technical guidance.</p></article>
+        <article class="card"><div class="card-icon">▤</div><h3 data-en="ICT Training" data-om="Leenjii ICT">ICT Training</h3><p data-en="Beginner-friendly guidance in computer applications, web technologies and digital skills." data-om="Application kompiitaraa, teeknooloojii weebii fi dandeettii dijitaalaa irratti leenjii salphaa.">Beginner-friendly guidance in computer applications, web technologies and digital skills.</p></article>
+      </div>
     </div>
-</section>
+  </section>
 
-<section class="project-details" id="exam-details">
-    <h2 class="section-title"
-        data-en="Online Examination System - Project Details"
-        data-om="Online Examination System - Ibsa Pirojektii">
-        Online Examination System - Project Details
-    </h2>
-
-    <div class="details-box">
-
-        <h3 data-en="Project Overview" data-om="Ibsa Waliigalaa Pirojektii">Project Overview</h3>
-
-        <p data-en="The Online Examination System is a web application concept designed to support the preparation, delivery and management of online examinations. It aims to make examination activities more organized and accessible."
-           data-om="Online Examination System application weebii qormaata qopheessuu, kennuu fi bulchuuf yaadameedha. Hojii qormaataa sirna qabeessa fi salphaa gochuuf kaayyeffata.">
-           The Online Examination System is a web application concept designed to support the preparation, delivery and management of online examinations. It aims to make examination activities more organized and accessible.
-        </p>
-
-        <h3 data-en="Main Features" data-om="Amaloota Ijoo">Main Features</h3>
-
-        <ul>
-            <li data-en="Admin dashboard and user management" data-om="Dashboard admin fi bulchiinsa fayyadamtootaa">Admin dashboard and user management</li>
-            <li data-en="Teacher and student accounts" data-om="Herrega barsiisotaa fi barattootaa">Teacher and student accounts</li>
-            <li data-en="Question creation and management" data-om="Gaaffilee qopheessuu fi bulchuu">Question creation and management</li>
-            <li data-en="Online examination management" data-om="Bulchiinsa qormaata online">Online examination management</li>
-            <li data-en="Automatic result calculation where supported" data-om="Herrega bu'aa ofumaan shallaguu bakka danda'ametti">Automatic result calculation where supported</li>
-            <li data-en="Examination reports and result viewing" data-om="Gabaasa qormaataa fi bu'aa ilaaluu">Examination reports and result viewing</li>
-        </ul>
-
-        <h3 data-en="Technology" data-om="Teeknooloojii">Technology</h3>
-        <p>HTML, CSS, JavaScript, PHP and MySQL.</p>
-
-        <h3 data-en="Project Status" data-om="Haala Pirojektii">Project Status</h3>
-
-        <p data-en="Project information is available on this website. Live demo and source code links will be added when they are ready and published."
-           data-om="Odeeffannoon pirojektii marsariitii kana irratti argama. Linkiin Live Demo fi source code yeroo qophaa'anii maxxanfaman ni dabalamu.">
-           Project information is available on this website. Live demo and source code links will be added when they are ready and published.
-        </p>
-
-        <p style="margin-top:20px;">
-            <a href="#contact" class="btn btn-primary"
-               data-en="Contact About This Project"
-               data-om="Waa'ee Pirojektii Kanaaf Nu Qunnamaa">
-               Contact About This Project
-            </a>
-        </p>
-
+  <section class="projects-section" id="projects">
+    <div class="container">
+      <div class="section-heading">
+        <span class="kicker" data-en="SELECTED WORK" data-om="HOJIIWWAN FILATAMAN">SELECTED WORK</span>
+        <h2 data-en="My Projects" data-om="Pirojektoota Koo">My Projects</h2>
+        <p data-en="A selection of project areas and systems I have worked on or developed as project concepts." data-om="Pirojektoota irratti hojjedhe ykn yaada pirojektii ta'anii qopheesse keessaa muraasa.">A selection of project areas and systems I have worked on or developed as project concepts.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><span class="tag" data-en="EDUCATION SYSTEM" data-om="SIRNA BARNOOTAA">EDUCATION SYSTEM</span><h3 data-en="College Management System" data-om="Sirna Bulchiinsa Kolleejjii">College Management System</h3><p data-en="A project concept for organizing student, teacher and academic information." data-om="Yaada pirojektii odeeffannoo barattootaa, barsiisotaa fi barnootaa qindeessuuf.">A project concept for organizing student, teacher and academic information.</p></article>
+        <article class="card"><span class="tag" data-en="WEB APPLICATION" data-om="APPLICATION WEBII">WEB APPLICATION</span><h3 data-en="Online Examination System" data-om="Sirna Qormaata Online">Online Examination System</h3><p data-en="A web application concept for managing questions, examinations, student attempts and results." data-om="Yaada application gaaffilee, qormaata, yaalii barattootaa fi bu'aa bulchuuf.">A web application concept for managing questions, examinations, student attempts and results.</p></article>
+        <article class="card"><span class="tag" data-en="WEB DESIGN" data-om="DIZAAYINII WEBII">WEB DESIGN</span><h3 data-en="Business Websites" data-om="Weebsaayitii Daldalaa">Business Websites</h3><p data-en="Modern, mobile-friendly website design for professionals and organizations." data-om="Ogeessotaa fi dhaabbileef dizaayinii weebsaayitii ammayyaa bilbila irratti hojjetu.">Modern, mobile-friendly website design for professionals and organizations.</p></article>
+      </div>
     </div>
-</section>
+  </section>
 
-<section id="contact" class="contact">
-    <h2 class="section-title" data-en="Contact Us" data-om="Nu Qunnamaa">Contact Us</h2>
-
-    <div class="contact-container">
-
-        <div class="contact-info">
-            <h3 data-en="Get In Touch" data-om="Nu Qunnamaa">Get In Touch</h3>
-
-            <p><strong>Phone:</strong> +251 910 931 757</p>
-
-            <p><strong>WhatsApp:</strong>
-                <a href="https://wa.me/251910931757" target="_blank" rel="noopener">
-                    Chat on WhatsApp
-                </a>
-            </p>
-
-            <p><strong>Email:</strong>
-                <a href="mailto:damtesf11@gmail.com">damtesf11@gmail.com</a>
-            </p>
-
-            <p><strong>Website:</strong>
-                <a href="https://damtesf11-a11y.github.io/Damule-Web-ICT/" target="_blank" rel="noopener">
-                    Visit Website
-                </a>
-            </p>
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-heading">
+        <span class="kicker" data-en="LET'S CONNECT" data-om="WAL HAA QUUNNAMNU">LET'S CONNECT</span>
+        <h2 data-en="Contact Me" data-om="Na Qunnamaa">Contact Me</h2>
+        <p data-en="Have a question or a project idea? Send me a message." data-om="Gaaffii ykn yaada pirojektii qabduu? Ergaa naaf ergaa.">Have a question or a project idea? Send me a message.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3 data-en="Contact Information" data-om="Odeeffannoo Quunnamtii">Contact Information</h3>
+          <div class="contact-item"><strong>Phone / WhatsApp</strong><a href="https://wa.me/251910931757" target="_blank" rel="noopener">+251 910 931 757</a></div>
+          <div class="contact-item"><strong>Email</strong><a href="mailto:damtesf11@gmail.com">damtesf11@gmail.com</a></div>
+          <div class="contact-item"><strong>Website</strong><a href="https://damuleweb.great-site.net/">damuleweb.great-site.net</a></div>
+          <div class="contact-item"><strong>GitHub</strong><a href="https://github.com/damtesf11-a11y" target="_blank" rel="noopener">github.com/damtesf11-a11y</a></div>
         </div>
-
         <div class="contact-form">
-            <h3 data-en="Send Us a Message" data-om="Ergaa Nuuf Ergaa">Send Us a Message</h3>
-
-            <form onsubmit="sendWhatsApp(event)">
-                <input type="text" id="name"
-                       placeholder="Your Name / Maqaa Kee" required>
-
-                <input type="email" id="email"
-                       placeholder="Your Email / Email Kee" required>
-
-                <textarea id="message"
-                          placeholder="Your Message / Ergaa Kee" required></textarea>
-
-                <button class="submit" type="submit"
-                        data-en="Send via WhatsApp"
-                        data-om="WhatsApp'n Ergi">
-                    Send via WhatsApp
-                </button>
-            </form>
+          <h3 data-en="Send a WhatsApp Message" data-om="Ergaa WhatsApp Ergaa">Send a WhatsApp Message</h3>
+          <form id="contactForm" onsubmit="sendWhatsApp(event)">
+            <label for="visitorName" data-en="Your name" data-om="Maqaa kee">Your name</label>
+            <input id="visitorName" name="name" type="text" placeholder="Your name / Maqaa kee" required>
+            <label for="visitorEmail" data-en="Your email" data-om="Email kee">Your email</label>
+            <input id="visitorEmail" name="email" type="email" placeholder="Your email" required>
+            <label for="visitorMessage" data-en="Your message" data-om="Ergaa kee">Your message</label>
+            <textarea id="visitorMessage" name="message" placeholder="Write your message here..." required></textarea>
+            <button class="btn btn-primary" type="submit" data-en="Send via WhatsApp" data-om="WhatsApp'n Ergi">Send via WhatsApp</button>
+          </form>
         </div>
-
+      </div>
     </div>
-</section>
+  </section>
+</main>
 
 <footer>
-    <p>© <span id="year"></span> Damule Web & ICT Solutions.</p>
-
-    <p data-en="All Rights Reserved."
-       data-om="Mirgi Hunduu Seeraan Eegama.">
-       All Rights Reserved.
-    </p>
-
-    <p>Developed by Damule Tesfaye</p>
+  <div class="container">
+    <strong>Damule Tesfaye | Web Developer</strong>
+    <div class="footer-links"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+    <p>© <span id="year"></span> Damule Tesfaye. <span data-en="All rights reserved." data-om="Mirgi hunduu seeraan eegama.">All rights reserved.</span></p>
+  </div>
 </footer>
 
 <script>
-let currentLanguage = "en";
+  let currentLanguage = "en";
 
-function toggleMenu() {
-    document.getElementById("navigation").classList.toggle("active");
-}
+  function toggleMenu() {
+    const nav = document.getElementById("navigation");
+    const button = document.querySelector(".menu-btn");
+    const isOpen = nav.classList.toggle("open");
+    button.setAttribute("aria-expanded", String(isOpen));
+  }
 
-document.querySelectorAll("#navigation a").forEach(link => {
-    link.addEventListener("click", function () {
-        document.getElementById("navigation").classList.remove("active");
+  document.querySelectorAll("#navigation a").forEach(link => {
+    link.addEventListener("click", () => {
+      document.getElementById("navigation").classList.remove("open");
+      document.querySelector(".menu-btn").setAttribute("aria-expanded", "false");
     });
-});
+  });
 
-function changeLanguage() {
+  function toggleLanguage() {
     currentLanguage = currentLanguage === "en" ? "om" : "en";
 
-    document.querySelectorAll("[data-en]").forEach(element => {
-        element.textContent = element.getAttribute("data-" + currentLanguage);
+    document.querySelectorAll("[data-en], [data-om]").forEach(element => {
+      const value = element.getAttribute("data-" + currentLanguage);
+      if (value !== null) element.textContent = value;
     });
 
-    document.querySelector(".language").textContent =
-        currentLanguage === "en" ? "Afaan Oromoo" : "English";
-}
+    document.querySelectorAll("[data-en-html], [data-om-html]").forEach(element => {
+      const value = element.getAttribute("data-" + currentLanguage + "-html");
+      if (value !== null) element.innerHTML = value;
+    });
 
-function sendWhatsApp(event) {
+    document.getElementById("languageButton").textContent =
+      currentLanguage === "en" ? "Afaan Oromoo" : "English";
+  }
+
+  function sendWhatsApp(event) {
     event.preventDefault();
+    const name = document.getElementById("visitorName").value.trim();
+    const email = document.getElementById("visitorEmail").value.trim();
+    const message = document.getElementById("visitorMessage").value.trim();
 
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const message = document.getElementById("message").value.trim();
+    if (!name || !email || !message) {
+      alert("Please complete all fields.");
+      return;
+    }
 
-    const text = `Hello Damule Web & ICT Solutions!
+    const text = `Hello Damule Tesfaye!\n\nName: ${name}\nEmail: ${email}\nMessage: ${message}`;
+    const whatsappURL = "https://wa.me/251910931757?text=" + encodeURIComponent(text);
+    window.open(whatsappURL, "_blank", "noopener");
+  }
 
-Name: ${name}
-Email: ${email}
-Message: ${message}`;
-
-    const whatsappURL =
-        "https://wa.me/251910931757?text=" + encodeURIComponent(text);
-
-    window.open(whatsappURL, "_blank");
-}
-
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+  document.getElementById("year").textContent = new Date().getFullYear();
 </script>
-
 </body>
 </html>
