@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Services | Damule Web & ICT Solutions</title>
+<meta name="description" content="Explore website development, software, database, online examination, ICT support and networking services.">
+<meta name="theme-color" content="#071b35">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f8fd;color:#243247;line-height:1.7}
+a{text-decoration:none}
+header{background:#071b35;color:white;padding:20px 4%}
+.header-inner{width:min(1100px,100%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{color:white;font-weight:800;font-size:18px}
+.brand span{color:#56b0ff}
+.actions{display:flex;gap:9px;align-items:center}
+button{cursor:pointer}
+.language-btn{background:transparent;color:white;border:1px solid #7890aa;border-radius:8px;padding:9px 12px}
+main{width:min(850px,92%);margin:48px auto}
+.card{background:white;padding:35px;border-radius:16px;box-shadow:0 8px 30px #071b3515}
+.tag{color:#0878e8;font-size:13px;font-weight:bold}
+h1{color:#071b35;margin:12px 0 18px;font-size:32px;line-height:1.25}
+h2{color:#071b35;margin:25px 0 8px;font-size:21px}
+p{margin-bottom:13px;color:#53647a}
+ul{padding-left:23px;margin-bottom:20px;color:#53647a}
+li{margin:7px 0}
+.btn{display:inline-block;background:#0878e8;color:white;padding:12px 20px;border-radius:8px;font-weight:bold;margin:8px 8px 0 0}
+.back{background:#071b35}
+.btn:hover{opacity:.9}
+.not-found{color:#b42318}
+footer{text-align:center;background:#061326;color:white;padding:22px 12px;margin-top:60px}
+@media(max-width:500px){
+  .card{padding:23px}
+  h1{font-size:26px}
+  .brand{font-size:14px}
+  .language-btn{font-size:12px;padding:8px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">DAMULE <span>WEB & ICT</span></a>
+    <div class="actions">
+      <button class="language-btn" id="languageBtn" type="button">Afaan Oromoo</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <span class="tag" data-en="OUR PROFESSIONAL SERVICES" data-om="TAJAAJILA OGGUMMAA KEENYA">OUR PROFESSIONAL SERVICES</span>
+
+    <h1 id="title">Our Service</h1>
+    <p id="intro"></p>
+
+    <h2 data-en="What We Offer" data-om="Waan Dhiyeessinu">What We Offer</h2>
+    <ul id="offers"></ul>
+
+    <h2 data-en="Why Choose Our Service?" data-om="Maaliif Tajaajila Keenya Filattu?">Why Choose Our Service?</h2>
+    <p id="benefit"></p>
+
+    <h2 data-en="Request This Service" data-om="Tajaajila Kana Gaafadhaa">Request This Service</h2>
+    <p data-en="Contact us to discuss your requirements and project needs."
+       data-om="Fedhii fi barbaachisummaa pirojektii keessanii irratti mari'achuuf nu quunnamaa.">
+      Contact us to discuss your requirements and project needs.
+    </p>
+
+    <a id="whatsapp" class="btn" href="#" target="_blank" rel="noopener"
+       data-en="Request This Service" data-om="Tajaajila Kana Gaafadhaa">
+      Request This Service
+    </a>
+
+    <a href="index.html#services" class="btn back"
+       data-en="Back to Services" data-om="Gara Tajaajilootaatti Deebi'i">
+      Back to Services
+    </a>
+
+    <p id="error" class="not-found" hidden></p>
+  </div>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Damule Web & ICT Solutions</p>
+  <p>YOUR DIGITAL PARTNER</p>
+</footer>
+
+<script>
+const services = {
+  "online-examination": {
+    title: {
+      en:"Online Examination System",
+      om:"Sirna Qormaata Online"
+    },
+    intro: {
+      en:"We develop web-based examination solutions for educational institutions. These systems can help organize examination activities and student results.",
+      om:"Dhaabbilee barnootaatiif sirna qormaataa web irratti hundaa'e ni qopheessina. Sirnoonni kun hojii qormaataa fi bu'aa barattootaa qindeessuuf gargaaru."
+    },
+    offers: {
+      en:["Online question management","Examination management","Student result management","Examination reporting"],
+      om:["Bulchiinsa gaaffilee online","Bulchiinsa qormaataa","Bulchiinsa bu'aa barattootaa","Gabaasa qormaataa"]
+    },
+    benefit: {
+      en:"Organize examination activities and manage student results using a digital system.",
+      om:"Hojii qormaataa qindeessuu fi bu'aa barattootaa sirna dijitaalaatiin bulchuu."
+    }
+  },
+
+  "website-development": {
+    title: {
+      en:"Website Development",
+      om:"Misooma Website"
+    },
+    intro: {
+      en:"We create professional websites for businesses, organizations, institutions and personal portfolios.",
+      om:"Daldaltoota, dhaabbilee, instiitiyuutota fi portfolio dhuunfaaf website ogummaa qabu ni ijaarra."
+    },
+    offers: {
+      en:["Business websites","Personal portfolio websites","Responsive mobile-friendly design","Website updates and maintenance"],
+      om:["Website daldalaa","Website portfolio dhuunfaa","Design bilbila waliin hojjetu","Fooyya'iinsa fi kunuunsa website"]
+    },
+    benefit: {
+      en:"Build your online presence and present your services to customers in a professional way.",
+      om:"Online irratti beekamtii argachuu fi tajaajila keessan maamiltootaaf karaa ogummaa qabuun dhiyeessuu."
+    }
+  },
+
+  "software-development": {
+    title: {
+      en:"Software Development",
+      om:"Misooma Software"
+    },
+    intro: {
+      en:"We develop practical software solutions based on organizational and business requirements.",
+      om:"Fedhii dhaabbilee fi daldala irratti hundaa'uun furmaata software hojii irra oolu ni qopheessina."
+    },
+    offers: {
+      en:["Custom software solutions","Management systems","Business process solutions","System improvements"],
+      om:["Software fedhii addaa irratti hundaa'e","Sirna bulchiinsaa","Furmaata adeemsa hojii daldalaa","Fooyya'iinsa sirnaa"]
+    },
+    benefit: {
+      en:"Use digital systems to organize information and support daily activities.",
+      om:"Odeeffannoo qindeessuu fi hojii guyyaa guyyaa deeggaruuf sirna dijitaalaa fayyadamuu."
+    }
+  },
+
+  "database-management": {
+    title: {
+      en:"Database Management",
+      om:"Bulchiinsa Database"
+    },
+    intro: {
+      en:"We provide database design, organization and maintenance services for projects and organizations.",
+      om:"Pirojektootaa fi dhaabbileef tajaajila design, qindeessuu fi kunuunsa database ni dhiyeessina."
+    },
+    offers: {
+      en:["Database design","MySQL database development","Data organization","Database maintenance and reporting"],
+      om:["Design database","Misooma MySQL database","Qindeessa odeeffannoo","Kunuunsa database fi gabaasa"]
+    },
+    benefit: {
+      en:"Keep information organized and make it easier to manage and retrieve.",
+      om:"Odeeffannoo sirnaan qindeessuu, bulchuu fi yeroo barbaachisutti salphaatti argachuu."
+    }
+  },
+
+  "ict-support": {
+    title: {
+      en:"ICT Support & Training",
+      om:"Deeggarsa fi Leenjii ICT"
+    },
+    intro: {
+      en:"We provide basic ICT support and practical technology training for individuals and organizations.",
+      om:"Namoota dhuunfaa fi dhaabbileef deeggarsa ICT bu'uuraa fi leenjii teeknooloojii hojii irra oolu ni dhiyeessina."
+    },
+    offers: {
+      en:["Basic computer support","Software installation guidance","ICT skills training","Technical troubleshooting"],
+      om:["Deeggarsa computer bu'uuraa","Qajeelfama software install gochuu","Leenjii dandeettii ICT","Furmaata rakkoo teeknikaa"]
+    },
+    benefit: {
+      en:"Improve digital skills and get support with common technology challenges.",
+      om:"Dandeettii dijitaalaa guddisuu fi rakkoolee teeknooloojii beekamoo irratti deeggarsa argachuu."
+    }
+  },
+
+  "network-solutions": {
+    title: {
+      en:"Network Solutions",
+      om:"Furmaata Network"
+    },
+    intro: {
+      en:"We provide network planning, setup guidance and basic troubleshooting support.",
+      om:"Karoora network, qajeelfama qindeessuu fi deeggarsa rakkoo network bu'uuraa ni dhiyeessina."
+    },
+    offers: {
+      en:["Network planning","LAN setup guidance","Network troubleshooting","Basic network maintenance"],
+      om:["Karoora network","Qajeelfama LAN setup","Furmaata rakkoo network","Kunuunsa network bu'uuraa"]
+    },
+    benefit: {
+      en:"Support reliable communication and connectivity within your organization.",
+      om:"Dhaabbata keessan keessatti qunnamtii fi walitti hidhamiinsa amanamaa deeggaruu."
+    }
+  }
+};
+
+const params = new URLSearchParams(window.location.search);
+const serviceKey = params.get("service");
+const service = services[serviceKey];
+
+let currentLanguage = "en";
+
+function renderService(language) {
+  if (!service) {
+    document.title = "Service Not Found | Damule Web & ICT Solutions";
+    document.getElementById("title").textContent = "Service Not Found";
+    document.getElementById("intro").textContent =
+      "Please return to the services page and select a valid service.";
+    document.getElementById("offers").hidden = true;
+    document.getElementById("benefit").textContent = "";
+    document.getElementById("error").hidden = false;
+    document.getElementById("error").textContent =
+      "The requested service could not be found.";
+    document.getElementById("whatsapp").hidden = true;
+    return;
+  }
+
+  document.documentElement.lang = language === "om" ? "om" : "en";
+  document.title = service.title[language] + " | Damule Web & ICT Solutions";
+
+  document.getElementById("title").textContent = service.title[language];
+  document.getElementById("intro").textContent = service.intro[language];
+  document.getElementById("benefit").textContent = service.benefit[language];
+
+  const list = document.getElementById("offers");
+  list.innerHTML = "";
+
+  service.offers[language].forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    list.appendChild(li);
+  });
+
+  document.querySelectorAll("[data-en][data-om]").forEach(element => {
+    element.textContent = element.getAttribute("data-" + language);
+  });
+
+  const message = language === "om"
+    ? "Akkam Damule Web & ICT Solutions. Tajaajila kana barbaada: " + service.title[language]
+    : "Hello Damule Web & ICT Solutions. I am interested in: " + service.title[language];
+
+  document.getElementById("whatsapp").href =
+    "https://wa.me/251910931757?text=" + encodeURIComponent(message);
+}
+
+document.getElementById("languageBtn").addEventListener("click", () => {
+  currentLanguage = currentLanguage === "en" ? "om" : "en";
+  document.getElementById("languageBtn").textContent =
+    currentLanguage === "en" ? "Afaan Oromoo" : "English";
+  renderService(currentLanguage);
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+renderService(currentLanguage);
+</script>
+</body>
+</html>
